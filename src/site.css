@@ -154,3 +154,5 @@ code { overflow-wrap: anywhere; }
 }
 .ja-anim-specimen__preview { min-height: calc(var(--mn-display) * 1.5); }
 .ja-anim-specimen__code { max-width: 100%; overflow-x: auto; font-size: var(--mn-text-small); }
+
+.about-me-page { margin-inline: auto; padding-block: var(--mn-space-12) var(--mn-space-16); }

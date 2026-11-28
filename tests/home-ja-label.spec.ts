@@ -8,7 +8,7 @@ test('homepage labels type on hover, disappear on leave, and replay on re-entry'
   const label = page.locator('.home-japanese-label');
   await expect(label).toHaveCount(0);
   for (const [english, japanese] of [['About', 'プロフィール'], ['Blog', 'ブログ'], ['Reach out', 'ご連絡']]) {
-    await page.getByRole(english === 'Blog' ? 'link' : 'button', { name: english, exact: true }).hover();
+    await page.getByRole(english === 'Reach out' ? 'button' : 'link', { name: english, exact: true }).hover();
     await expect(label).toBeAttached();
     await expect(label.locator('.mn-ja-anim-text__composition')).toHaveText(/\S/);
     await expect(label).toHaveText(japanese);
@@ -16,7 +16,7 @@ test('homepage labels type on hover, disappear on leave, and replay on re-entry'
     await page.mouse.move(4, 4);
     await expect(label).toHaveCount(0);
   }
-  await page.getByRole('button', { name: 'About', exact: true }).hover();
+  await page.getByRole('link', { name: 'About', exact: true }).hover();
   await expect(label.locator('.mn-ja-anim-text__composition')).toHaveText(/\S/);
   await page.mouse.move(4, 4);
   await expect(label).toHaveCount(0);
@@ -30,7 +30,7 @@ test('keyboard and touch activation share labels and respect reduced motion', as
   await page.keyboard.press('Tab');
   await page.getByRole('link', { name: 'Blog', exact: true }).focus();
   await expect(label).toHaveText('ブログ');
-  await page.getByRole('button', { name: 'About', exact: true }).focus();
+  await page.getByRole('link', { name: 'About', exact: true }).focus();
   await expect(label).toHaveText('プロフィール');
   await page.keyboard.press('Escape');
   await expect(label).toHaveCount(0);
@@ -46,7 +46,7 @@ test('keyboard focus overrides a hovered section and Escape closes it', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const label = page.locator('.home-japanese-label');
-  await page.getByRole('button', { name: 'About', exact: true }).hover();
+  await page.getByRole('link', { name: 'About', exact: true }).hover();
   await expect(label).toHaveText('プロフィール');
   await page.keyboard.press('Tab');
   const blog = page.getByRole('link', { name: 'Blog', exact: true });

@@ -94,8 +94,8 @@ export function MainPage() {
             onFocus: (event: React.FocusEvent<HTMLElement>) => { if (event.currentTarget.matches(':focus-visible')) setFocused(label); },
             onBlur: () => setFocused(null),
           };
-          return label === 'Blog'
-            ? <a key={label} {...interaction} href="/blog">{content}</a>
+          return label === 'Blog' || label === 'About'
+            ? <a key={label} {...interaction} href={label === 'Blog' ? '/blog' : '/about-me'}>{content}</a>
             : <button key={label} {...interaction} type="button" aria-pressed={label === 'Theme' ? undefined : selected === label}
               onClick={event => {
                 if (label === 'Theme') {

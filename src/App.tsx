@@ -1,10 +1,11 @@
 import { LogoAlt } from './components/LogoAlt';
 import { MainPage } from './pages/main';
 import { BlogPage } from './pages/blog';
+import { AboutMePage } from './pages/about-me';
 import { DesignSystemPage } from './pages/design-system';
 
 // Native navigation keeps the initial scaffold free of a routing dependency.
-const pages = { '/': MainPage, '/blog': BlogPage, '/design-system': DesignSystemPage };
+const pages = { '/': MainPage, '/blog': BlogPage, '/about-me': AboutMePage, '/design-system': DesignSystemPage };
 export function App() {
   const path = window.location.pathname.replace(/\/$/, '') || '/';
   const Page = pages[path as keyof typeof pages];
