@@ -1,10 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ThemeProvider } from './minato-design';
+import { flushSync } from 'react-dom';
+import { ThemeProvider } from './components/ThemeProvider';
 import { App } from './App';
-import './minato-design/styles/index.css';
+import './styles/index.css';
 import './site.css';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode><ThemeProvider><App /></ThemeProvider></StrictMode>,
-);
+// Render before the document's first paint so page transitions capture real content.
+flushSync(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode><ThemeProvider><App /></ThemeProvider></StrictMode>,
+  );
+});

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { romajiToKana } from '../src/minato-design/components/JaAnimText/romaji';
+import { romajiToKana } from '../src/components/JaAnimText/romaji';
 
 test('streaming romaji covers partials, aliases, small kana and contextual n', () => {
   for (const [input, output] of Object.entries({

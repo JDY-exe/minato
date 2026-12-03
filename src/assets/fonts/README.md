@@ -1,4 +1,4 @@
-# Minato font sources
+# Font sources
 
 Source Sans 3 (normal/italic), Hina Mincho (regular), Noto Sans JP (normal), Google Sans Code (normal/italic), and Newsreader (regular/italic, weight 400, optical sizes 6–72) are self-hosted WOFF2 assets from the Google Fonts CSS API, fetched 2026-11-24. Each family’s SIL Open Font License is included alongside these files, from `https://github.com/google/fonts/tree/main/ofl/`.
 

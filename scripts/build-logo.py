@@ -2,7 +2,7 @@
 
 Build-time only: pip install fonttools, then run with a HinaMincho-Regular.ttf path.
 Source: https://github.com/google/fonts/tree/main/ofl/hinamincho
-License: src/minato-design/fonts/hinamincho-OFL.txt (SIL OFL).
+License: src/assets/fonts/hinamincho-OFL.txt (SIL OFL).
 """
 from pathlib import Path
 from sys import argv
@@ -95,7 +95,7 @@ guides = ''.join(worn_rule(left, y, right, y, width=1, guide=True)
 svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 268" width="216" height="268" role="img" aria-labelledby="title desc" color="#253237">
   <title id="title">yuan.tokyo</title>
   <desc id="desc">A worn Japanese writing grid: 。, 東, 京 in the left column; ユ, ア, ン in the right. Hina Mincho letterforms, converted to outlines.</desc>
-  <!-- Glyph source: Hina Mincho, SIL OFL; see src/minato-design/fonts/hinamincho-OFL.txt. -->
+  <!-- Glyph source: Hina Mincho, SIL OFL; see src/assets/fonts/hinamincho-OFL.txt. -->
   <g id="mark" fill="currentColor">
 '''
 svg += f'    <path d="{frame}" />\n'
@@ -110,7 +110,7 @@ import type { SVGProps } from 'react';
 
 export type LogoProps = Omit<SVGProps<SVGSVGElement>, 'children'> & { decorative?: boolean };
 
-/** Site identity, intentionally separate from the reusable Minato component library. */
+/** Site identity rendered from the approved outlined glyphs. */
 export function Logo({ decorative = false, className = '', ...props }: LogoProps) {
   const titleId = useId();
   return <svg width="54" height="67" {...props} viewBox="0 0 216 268" className={`site-logo ${className}`}

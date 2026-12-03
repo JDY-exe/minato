@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { JaAnimText } from '../../src/minato-design';
-import type { JaAnimTextProps } from '../../src/minato-design';
-import '../../src/minato-design/styles/index.css';
+import { JaAnimText } from '../../src/components/JaAnimText';
+import type { JaAnimTextProps } from '../../src/components/JaAnimText';
+import '../../src/styles/index.css';
 
 const root = createRoot(document.getElementById('root')!);
 let props: JaAnimTextProps = {

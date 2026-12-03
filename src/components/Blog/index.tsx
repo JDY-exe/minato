@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Text } from '../../minato-design';
+import { Text } from '../Text';
 import { resolveBlogUrl } from './resolve-url';
 import './styles.css';
 

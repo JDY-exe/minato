@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import { useTheme } from '../../minato-design';
+import { useTheme } from '../ThemeProvider';
 import { cloudProfiles } from '../CloudHero/cloud-settings';
 
 type RGB = [number, number, number];

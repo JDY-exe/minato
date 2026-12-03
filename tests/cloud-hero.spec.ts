@@ -74,7 +74,7 @@ test('video seek and exposure preserve time across theme changes without media r
   await seek(page, 0.4);
   await page.evaluate(() => dispatchEvent(new Event('touchstart')));
   const held = await time(page), initialRequests = [...requests];
-  await page.getByRole('button', { name: 'About', exact: true }).hover();
+  await page.getByRole('link', { name: 'About', exact: true }).hover();
   await expect(page.locator(hero)).toHaveAttribute('data-exposure-scale','1.2');
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(page.locator(hero)).toHaveAttribute('data-exposure-scale','0.8');

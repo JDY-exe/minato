@@ -23,7 +23,7 @@ Files use normal hyperlinks, so the browser decides whether to display or downlo
 them. A link to another `.md` file opens that file; it does not create a page route.
 
 The component renders a semantic article, accepts standard article attributes,
-and uses the app's Minato styles and theme. Set `lang="ja"` for Japanese typography.
+and uses the app's shared styles and theme. Set `lang="ja"` for Japanese typography.
 Headings, lists, quotes, code, images, tables, task lists, and footnotes are supported.
 Raw HTML is skipped. There is no fetching, frontmatter parsing, syntax highlighting,
 or automatic heading anchor generation. Empty Markdown produces an empty article.

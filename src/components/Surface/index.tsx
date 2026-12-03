@@ -1,3 +1,4 @@
+import './styles.css';
 import type { HTMLAttributes } from 'react';
 
 export type SurfaceProps = HTMLAttributes<HTMLDivElement> & { tone?: 'low' | 'default' | 'high' | 'primary' | 'secondary' | 'tertiary' };

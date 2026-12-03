@@ -3,7 +3,8 @@ import { Moon, Sun } from 'lucide-react';
 import { CloudHero } from '../../components/CloudHero';
 import { Logo } from '../../components/Logo';
 import { PaletteDifference } from '../../components/PaletteDifference';
-import { JaAnimText, useTheme } from '../../minato-design';
+import { JaAnimText } from '../../components/JaAnimText';
+import { useTheme } from '../../components/ThemeProvider';
 
 const sections = ['Blog', 'About', 'Reach out', 'Theme'] as const;
 type Section = typeof sections[number];

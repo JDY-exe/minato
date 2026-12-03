@@ -4,7 +4,7 @@ import type { SVGProps } from 'react';
 
 export type LogoProps = Omit<SVGProps<SVGSVGElement>, 'children'> & { decorative?: boolean };
 
-/** Site identity, intentionally separate from the reusable Minato component library. */
+/** Site identity rendered from the approved outlined glyphs. */
 export function Logo({ decorative = false, className = '', ...props }: LogoProps) {
   const titleId = useId();
   return <svg width="54" height="67" {...props} viewBox="0 0 216 268" className={`site-logo ${className}`}

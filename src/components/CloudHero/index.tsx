@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createVideoPlayback } from './video-playback';
-import { useTheme } from '../../minato-design';
+import { useTheme } from '../ThemeProvider';
 import { cloudProfiles } from './cloud-settings';
 
 const assetBase = `${import.meta.env.BASE_URL}clouds/`;

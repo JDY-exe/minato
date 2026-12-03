@@ -1,3 +1,4 @@
+import './styles.css';
 import { createElement } from 'react';
 import type { ComponentPropsWithRef, ElementType } from 'react';
 

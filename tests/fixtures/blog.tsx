@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { Blog } from '../../src/components/Blog';
-import '../../src/minato-design/styles/index.css';
+import '../../src/styles/index.css';
 import markdown from './blog.md?raw';
 
 const query = new URLSearchParams(location.search);

@@ -1,3 +1,4 @@
+import './styles.css';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ElementType } from 'react';
 import { Text } from '../Text';

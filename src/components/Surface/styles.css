@@ -1,0 +1,6 @@
+.mn-surface { padding: var(--mn-space-8); border-radius: var(--mn-radius-large); background: var(--mn-surface-container); color: var(--mn-on-surface); }
+.mn-surface--low { background: var(--mn-surface-low); }
+.mn-surface--high { background: var(--mn-surface-high); }
+.mn-surface--primary { background: var(--mn-primary-container); color: var(--mn-on-primary-container); }
+.mn-surface--secondary { background: var(--mn-secondary-container); color: var(--mn-on-secondary-container); }
+.mn-surface--tertiary { background: var(--mn-tertiary-container); color: var(--mn-on-tertiary-container); }

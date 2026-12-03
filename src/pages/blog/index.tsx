@@ -1,4 +1,4 @@
-import { Surface } from '../../minato-design';
+import { Surface } from '../../components/Surface';
 
 export function BlogPage() {
   return <>
