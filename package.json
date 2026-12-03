@@ -11,7 +11,12 @@
     "dev": "vite --host 127.0.0.1",
     "build": "npm run typecheck && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "premerge": "npm run format && npm run lint && npm run format:check"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -21,6 +26,8 @@
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "prettier": "3.10.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
   },
@@ -30,5 +37,13 @@
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
+  },
+  "workspaces": [
+    "tools/eslint"
+  ],
+  "overrides": {
+    "ts-api-utils": {
+      "typescript": "~6.0.3"
+    }
   }
 }
