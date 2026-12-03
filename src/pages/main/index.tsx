@@ -30,7 +30,6 @@ export function MainPage() {
   const { resolvedTheme, setTheme } = useTheme();
   const nextTheme = resolvedTheme === 'light' ? 'dark' : 'light';
   const navigation = useRef<HTMLElement>(null);
-  const japaneseLabel = useRef<HTMLSpanElement>(null);
   const [hovered, setHovered] = useState<Section | null>(null);
   const [focused, setFocused] = useState<Section | null>(null);
   const [selected, setSelected] = useState<Section | null>(null);
@@ -68,9 +67,9 @@ export function MainPage() {
       }
     }}>
       <div className="home-logo" data-hidden={Boolean(active) || undefined} aria-hidden={Boolean(active) || undefined}><Logo /></div>
-      {active && <JaAnimText key={activeKey} ref={japaneseLabel} className="home-japanese-label" variant={active === 'Theme' ? 'title' : 'display'}
+      {active && <JaAnimText key={activeKey} className="home-japanese-label" variant={active === 'Theme' ? 'title' : 'display'}
         data-section={active} segments={active === 'Theme' ? themePrompts[nextTheme] : japaneseLabels[active]} timings={japaneseLabelTimings} aria-hidden="true" />}
-      <PaletteDifference target={navigation} textTarget={japaneseLabel} active={active} sections={sections} />
+      <PaletteDifference target={navigation} active={active} sections={sections} />
       <nav ref={navigation} className="home-sections" aria-label="Explore yuan.tokyo" data-active={active || undefined}
         onPointerDown={event => { if (event.target === event.currentTarget) setSelected(null); }}>
         {sections.map((label, index) => {

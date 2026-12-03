@@ -1,4 +1,6 @@
-// Run after `npm run build`. Media alone is throttled to 4 Mbps / 100 ms.
+// Run after `npm run build`; --runtime-only and --startup-only select a suite.
+// Startup media is throttled to 4 Mbps / 100 ms; runtime measurements use unthrottled media.
+import { benchmarkCloudRuntime } from './cloud-runtime-benchmark.mjs';
 import { chromium, webkit } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -6,13 +8,15 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
+const runtimeOnly = process.argv.includes('--runtime-only');
+const startupOnly = process.argv.includes('--startup-only');
 const temporary = mkdtempSync(resolve(tmpdir(),'cloud-video-benchmark-'));
 const longFile = resolve(temporary,'long.mp4');
-const generated = spawnSync('ffmpeg',['-v','error','-y','-stream_loop','9','-i','public/clouds/cloud-video.mp4','-map','0:v:0','-an','-c','copy','-movflags','+faststart',longFile]);
+const generated = runtimeOnly ? {status:0} : spawnSync('ffmpeg',['-v','error','-y','-stream_loop','9','-i','public/clouds/cloud-video.mp4','-map','0:v:0','-an','-c','copy','-movflags','+faststart',longFile]);
 if (generated.status !== 0) { rmSync(temporary,{recursive:true,force:true}); throw new Error(generated.stderr?.toString() || 'FFmpeg unavailable'); }
 const metadata = JSON.parse(readFileSync('public/clouds/video.json','utf8'));
-const clips = [readFileSync('public/clouds/cloud-video.mp4'),readFileSync(longFile)];
-let clip = clips[0], duration = metadata.duration, sample;
+const clips = [readFileSync('public/clouds/cloud-video.mp4'),runtimeOnly ? Buffer.alloc(0) : readFileSync(longFile)];
+let clip = clips[0], duration = metadata.duration, sample, runtime = false;
 const mime = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.woff2':'font/woff2' };
 const server = createServer((request,response) => {
   const path = new URL(request.url,'http://localhost').pathname;
@@ -30,6 +34,7 @@ const server = createServer((request,response) => {
       'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':end-start+1,
       ...(range ? {'Content-Range':`bytes ${start}-${end}/${bytes.length}`} : {}),
     });
+    if (runtime) { current.sent += end-start+1; response.end(bytes.subarray(start,end+1)); return; }
     let position = start, timer;
     function send() {
       if (response.destroyed) return;
@@ -53,6 +58,14 @@ try {
   for (const [engineName,engine] of Object.entries({chromium,webkit})) {
     const browser = await engine.launch();
     try {
+      clip = clips[0]; duration = metadata.duration;
+      if (!startupOnly) {
+        runtime = true;
+        sample = {sent:0,requests:0};
+        await benchmarkCloudRuntime(browser, `http://127.0.0.1:${server.address().port}/`, engineName);
+      }
+      runtime = false;
+      if (runtimeOnly) continue;
       for (const [index,bytes] of clips.entries()) {
         clip = bytes; duration = metadata.duration*(index ? 10 : 1);
         const samples = [];
@@ -78,14 +91,6 @@ try {
             await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'domcontentloaded'});
             await page.waitForSelector('.cloud-hero[data-state="ready"]',{timeout:15000});
             samples.push({...atReady,totalBytes:bytes.length});
-            if (index && run === 0) {
-              await page.evaluate(() => {
-                dispatchEvent(new WheelEvent('wheel',{deltaY:1}));
-                scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*0.85);
-              });
-              await page.waitForFunction(duration => Number(document.querySelector('.cloud-hero canvas').dataset.time)>duration*0.8,duration,{timeout:15000});
-              console.log(JSON.stringify({engine:engineName,longSeekTime:await page.locator('.cloud-hero canvas').getAttribute('data-time'),bytesAfterSeek:sample.sent,totalBytes:bytes.length}));
-            }
           } finally { await page.close(); }
         }
         console.log(JSON.stringify({engine:engineName,duration,samples}));

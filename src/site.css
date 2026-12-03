@@ -1,10 +1,9 @@
 main { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-/* Hide the homepage scrollbar without disabling wheel, touch or keyboard scrolling. */
-:root:has(.home-main) { scrollbar-width: none; }
-:root:has(.home-main), body:has(.home-main) { overscroll-behavior: none; overflow-x: clip; }
-:root:has(.home-main)::-webkit-scrollbar { display: none; }
+/* The cloud composition is a single viewport; inner pages retain native scrolling. */
+:root:has(.home-main), body:has(.home-main) { overscroll-behavior: none; overflow: clip; }
 main.home-main { width: 100%; }
-.home-composition { display: contents; color: var(--mn-on-surface); }
+.home-composition { --home-box-ink: #fff; --home-box-accent: var(--mn-tidal-300); display: contents; color: var(--mn-on-surface); }
+:root[data-theme="dark"] .home-composition { --home-box-ink: var(--mn-slate-900); --home-box-accent: var(--mn-tidal-700); }
 .home-logo { position: fixed; top: clamp(24px, 5vh, 64px); left: clamp(24px, 5vw, 80px); z-index: 2; color: inherit; pointer-events: none; transition: opacity 180ms ease-out; }
 .home-logo[data-hidden] { opacity: 0; }
 .home-logo .site-logo { width: clamp(140px, 18vw, 260px); height: auto; }
@@ -13,13 +12,8 @@ main.home-main { width: 100%; }
   position: fixed;
   z-index: 2; max-width: calc(100vw - 48px); pointer-events: none; white-space: nowrap;
   color: var(--home-label-ink);
-  background-repeat: no-repeat; image-rendering: pixelated;
 }
 :root[data-theme="dark"] .home-japanese-label { --home-label-ink: var(--mn-tidal-300); }
-.home-japanese-label[data-palette-ready] {
-  background-clip: text; -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 .home-japanese-label .mn-ja-anim-text__composition { text-decoration-color: var(--home-label-ink); }
 .home-japanese-label[data-section="Blog"] { left: 28%; bottom: 34%; }
 .home-japanese-label[data-section="About"] { right: 22%; top: 32%; }
@@ -32,7 +26,7 @@ main.home-main { width: 100%; }
 .home-section {
   position: absolute; display: flex; align-items: center; justify-content: center;
   min-height: 104px; padding: 28px 44px; margin: 0; border: 0; border-radius: 0;
-  background: transparent; color: #fff;
+  background: transparent; color: var(--home-box-ink, #fff);
   font-family: var(--mn-font-display-en); font-size: clamp(2rem, 3.8vw, 3.5rem);
   font-weight: 400; line-height: 1; letter-spacing: -0.02em; text-decoration: none;
   cursor: pointer; pointer-events: auto; transform: scale(1); transform-origin: center;
@@ -50,7 +44,7 @@ main.home-main { width: 100%; }
 .home-section__icon { width: 1em; height: 1em; margin-right: 0.18em; flex: none; transform: translateY(-0.12em); }
 .home-section__label::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -0.13em; height: 2px;
-  background: var(--mn-tidal-300); transform: scaleX(0); transform-origin: left;
+  background: var(--home-box-accent); transform: scaleX(0); transform-origin: left;
   transition: transform 160ms ease-out;
 }
 .home-section[data-expanded] .home-section__label::after {
@@ -58,7 +52,7 @@ main.home-main { width: 100%; }
 }
 .home-section__arrow {
   display: inline-flex; width: 0.95em; margin-left: 0.24em; flex: none;
-  color: var(--mn-tidal-300);
+  color: var(--home-box-accent);
 }
 .home-section__arrow svg { display: block; width: 100%; height: auto; }
 .home-palette-background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; image-rendering: pixelated; }
@@ -93,8 +87,8 @@ main.home-main { width: 100%; }
   .home-section, .home-logo { transition: none; }
   .home-section__label::after { transition: none; }
 }
-.cloud-hero { position: relative; height: 300svh; background: var(--mn-surface); color: var(--mn-on-surface); }
-.cloud-hero__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.cloud-hero { position: relative; height: 100svh; background: var(--mn-surface); color: var(--mn-on-surface); }
+.cloud-hero__stage { position: relative; height: 100svh; overflow: hidden; }
 .cloud-hero__poster, .cloud-hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .cloud-hero__poster { background: currentColor; mask-size: cover; mask-position: center; mask-repeat: no-repeat; mask-mode: alpha; }
 .cloud-hero__canvas { visibility: hidden; }

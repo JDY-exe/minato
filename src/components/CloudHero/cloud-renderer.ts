@@ -98,7 +98,9 @@ export function createCloudRenderer(canvas: HTMLCanvasElement, source: CloudVide
     gl.uniform2f(locations.uKeyRange, source.key.inner, source.key.outer);
     gl.uniform2f(locations.uLightnessRange, source.tone.black, source.tone.white);
     let videoWidth = 0, videoHeight = 0;
-    let lastFrame = -1, lastWidth = 0, lastHeight = 0, lastInk = '';
+    let lastFrame = -1, lastWidth = 0, lastHeight = 0;
+    let lastInk: number[] | undefined, lastSettings: CloudSettings | undefined;
+    let lastShadows: boolean | undefined, lastExposure: number | undefined;
     return {
       dispose,
       invalidate() { valid = false; },
@@ -127,19 +129,26 @@ export function createCloudRenderer(canvas: HTMLCanvasElement, source: CloudVide
         let height = Math.max(1, Math.floor(cssHeight / settings.pixelSize));
         const scale = Math.min(1, Math.sqrt(256000/(width*height)));
         width = Math.max(1, Math.floor(width*scale)); height = Math.max(1, Math.floor(height*scale));
-        const inkKey = JSON.stringify([ink,settings,shadows,exposureScale]);
-        if (frame === lastFrame && width === lastWidth && height === lastHeight && inkKey === lastInk) return;
-        if (width !== canvas.width || height !== canvas.height) { canvas.width = width; canvas.height = height; }
-        gl.viewport(0,0,width,height);
+        const resized = width !== lastWidth || height !== lastHeight;
+        const inkChanged = !lastInk || ink.some((value, index) => value !== lastInk![index]);
+        const settingsChanged = lastSettings !== settings;
+        const exposureChanged = lastExposure !== exposureScale;
+        const shadowsChanged = lastShadows !== shadows;
+        if (frame === lastFrame && !resized && !inkChanged && !settingsChanged && !exposureChanged && !shadowsChanged) return;
+        if (width !== canvas.width) canvas.width = width;
+        if (height !== canvas.height) canvas.height = height;
         gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.uniform2f(locations.uResolution, width,height);
-        gl.uniform3fv(locations.uInk, ink);
-        gl.uniform4f(locations.uTone,settings.exposure,settings.contrast,settings.gamma,settings.density);
-        gl.uniform1f(locations.uMinimum,settings.minimum);
-        gl.uniform1f(locations.uExposureScale,exposureScale);
-        gl.uniform1i(locations.uShadows,shadows ? 1 : 0);
+        if (resized) { gl.viewport(0,0,width,height); gl.uniform2f(locations.uResolution, width,height); }
+        if (inkChanged) gl.uniform3fv(locations.uInk, ink);
+        if (settingsChanged) {
+          gl.uniform4f(locations.uTone,settings.exposure,settings.contrast,settings.gamma,settings.density);
+          gl.uniform1f(locations.uMinimum,settings.minimum);
+        }
+        if (exposureChanged) gl.uniform1f(locations.uExposureScale,exposureScale);
+        if (shadowsChanged) gl.uniform1i(locations.uShadows,shadows ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES,0,3);
-        lastFrame = frame; lastWidth = width; lastHeight = height; lastInk = inkKey;
+        lastFrame = frame; lastWidth = width; lastHeight = height;
+        lastInk = ink; lastSettings = settings; lastExposure = exposureScale; lastShadows = shadows;
         return true;
       },
     };
