@@ -4,14 +4,38 @@ import { romajiToKana } from '../src/components/JaAnimText/romaji';
 
 test('streaming romaji covers partials, aliases, small kana and contextual n', () => {
   for (const [input, output] of Object.entries({
-    t: 't', to: 'と', tou: 'とう', k: 'k', ky: 'ky', kyo: 'きょ', kyou: 'きょう',
-    gakkou: 'がっこう', matcha: 'まっちゃ', maccha: 'まっちゃ',
-    shinbun: 'しんぶn', shinya: 'しにゃ', "shin'ya": 'しんや',
-    konnichiha: 'こんにちは', nn: 'ん', n: 'n', nnya: 'んにゃ',
-    si: 'し', ti: 'ち', tu: 'つ', hu: 'ふ', zi: 'じ',
-    xtsu: 'っ', lya: 'ゃ', fa: 'ふぁ', vu: 'ゔ', she: 'しぇ',
-    '!? 東京🙂': '!? 東京🙂', KYou: 'きょう', 'ko-hi-': 'こーひー',
-  })) expect(romajiToKana(input), input).toBe(output);
+    t: 't',
+    to: 'と',
+    tou: 'とう',
+    k: 'k',
+    ky: 'ky',
+    kyo: 'きょ',
+    kyou: 'きょう',
+    gakkou: 'がっこう',
+    matcha: 'まっちゃ',
+    maccha: 'まっちゃ',
+    shinbun: 'しんぶn',
+    shinya: 'しにゃ',
+    "shin'ya": 'しんや',
+    konnichiha: 'こんにちは',
+    nn: 'ん',
+    n: 'n',
+    nnya: 'んにゃ',
+    si: 'し',
+    ti: 'ち',
+    tu: 'つ',
+    hu: 'ふ',
+    zi: 'じ',
+    xtsu: 'っ',
+    lya: 'ゃ',
+    fa: 'ふぁ',
+    vu: 'ゔ',
+    she: 'しぇ',
+    '!? 東京🙂': '!? 東京🙂',
+    KYou: 'きょう',
+    'ko-hi-': 'こーひー',
+  }))
+    expect(romajiToKana(input), input).toBe(output);
   expect(romajiToKana('shinbun', true)).toBe('しんぶん');
 });
 
@@ -26,11 +50,12 @@ async function setup(page: Page) {
   await update(page, { playing: true });
 }
 async function update(page: Page, props: Record<string, unknown>) {
-  await page.evaluate(props => (window as any).updateJaAnimText(props), props);
+  await page.evaluate((props) => window.updateJaAnimText(props), props);
 }
 async function visibleText(page: Page) {
-  return page.locator('.mn-ja-anim-text').evaluate(element =>
-    (element.querySelector('[aria-hidden]') ?? element).textContent);
+  return page
+    .locator('.mn-ja-anim-text')
+    .evaluate((element) => (element.querySelector('[aria-hidden]') ?? element).textContent);
 }
 
 test('typing frames, commit pauses, accessible semantics and final text', async ({ page }) => {
@@ -40,7 +65,16 @@ test('typing frames, commit pauses, accessible semantics and final text', async 
   await expect(text).toHaveAttribute('lang', 'ja');
   await expect(text).toMatchAriaSnapshot('- heading "東京" [level=2]');
   expect(await visibleText(page)).toBe('');
-  for (const [delay, expected] of [[200, 't'], [100, 'と'], [100, 'とう'], [200, '東'], [200, '東k'], [100, '東ky'], [100, '東きょ'], [100, '東きょう']] as const) {
+  for (const [delay, expected] of [
+    [200, 't'],
+    [100, 'と'],
+    [100, 'とう'],
+    [200, '東'],
+    [200, '東k'],
+    [100, '東ky'],
+    [100, '東きょ'],
+    [100, '東きょう'],
+  ] as const) {
     await page.clock.runFor(delay);
     expect(await visibleText(page)).toBe(expected);
   }
@@ -57,7 +91,12 @@ test('reset cancels timers, start replays, and equal segments do not restart', a
   await setup(page);
   await page.clock.runFor(300);
   expect(await visibleText(page)).toBe('と');
-  await update(page, { segments: [{ text: '東', typing: 'tou' }, { text: '京', typing: 'kyou' }] });
+  await update(page, {
+    segments: [
+      { text: '東', typing: 'tou' },
+      { text: '京', typing: 'kyou' },
+    ],
+  });
   await page.clock.runFor(100);
   expect(await visibleText(page)).toBe('とう');
   await update(page, { playing: false });
@@ -76,26 +115,38 @@ test('reset cancels timers, start replays, and equal segments do not restart', a
   expect(await visibleText(page)).toBe('港');
 });
 
-test('empty and literal input, unsupported characters, zero and invalid timings', async ({ page }) => {
+test('empty and literal input, unsupported characters, zero and invalid timings', async ({
+  page,
+}) => {
   await setup(page);
   await update(page, {
-    segments: [{ text: '東京', typing: 'toukyou' }, { text: ' 🙂!', typing: '' }, { text: '?', typing: '?' }],
-    timings: { startDelay: -1, keystroke: 0, jitter: 0, conversionDelay: 0, segmentDelay: 0 }, underline: false,
+    segments: [
+      { text: '東京', typing: 'toukyou' },
+      { text: ' 🙂!', typing: '' },
+      { text: '?', typing: '?' },
+    ],
+    timings: { startDelay: -1, keystroke: 0, jitter: 0, conversionDelay: 0, segmentDelay: 0 },
+    underline: false,
   });
   await page.clock.runFor(100);
   expect(await visibleText(page)).toBe('東京 🙂!?');
   await update(page, { segments: [] });
   expect(await visibleText(page)).toBe('');
-  await update(page, { segments: [{ text: 'あ', typing: 'a' }], timings: { startDelay: null, keystroke: null, jitter: 0 } });
+  await update(page, {
+    segments: [{ text: 'あ', typing: 'a' }],
+    timings: { startDelay: null, keystroke: null, jitter: 0 },
+  });
   await page.clock.runFor(344);
   expect(await visibleText(page)).toBe('');
   await page.clock.runFor(1);
   expect(await visibleText(page)).toBe('あ');
 });
 
-test('reduced motion finishes immediately, reset stays empty, unmount cancels work', async ({ page }) => {
+test('reduced motion finishes immediately, reset stays empty, unmount cancels work', async ({
+  page,
+}) => {
   const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.message));
   await setup(page);
   await page.clock.runFor(200);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -106,7 +157,7 @@ test('reduced motion finishes immediately, reset stays empty, unmount cancels wo
   await update(page, { playing: true });
   expect(await visibleText(page)).toBe('東京');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.evaluate(() => (window as any).unmountJaAnimText());
+  await page.evaluate(() => window.unmountJaAnimText());
   await page.clock.runFor(5000);
   expect(errors).toEqual([]);
   await expect(page.locator('#root')).toBeEmpty();

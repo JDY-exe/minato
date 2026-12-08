@@ -1,7 +1,12 @@
 import type { CloudSettings } from './cloud-settings';
 
 export type CloudVideoSource = {
-  kind: 'video'; file: string; width: number; height: number; fps: number; duration: number;
+  kind: 'video';
+  file: string;
+  width: number;
+  height: number;
+  fps: number;
+  duration: number;
   key: { color: string; inner: number; outer: number };
   tone: { black: number; white: number };
 };
@@ -62,7 +67,14 @@ void main() {
 }`;
 
 export function createCloudRenderer(canvas: HTMLCanvasElement, source: CloudVideoSource) {
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', {
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    preserveDrawingBuffer: false,
+  });
   if (!gl) throw new Error('WebGL2 unavailable');
   const shaders: WebGLShader[] = [];
   let texture: WebGLTexture | null = null;
@@ -74,36 +86,64 @@ export function createCloudRenderer(canvas: HTMLCanvasElement, source: CloudVide
     // restored context would poison its GL error state and break the next upload.
     if (!valid) return;
     if (texture) gl!.deleteTexture(texture);
-    shaders.forEach(s => gl!.deleteShader(s));
+    shaders.forEach((s) => gl!.deleteShader(s));
     gl!.deleteProgram(program);
   }
   try {
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, fragment],
+    ] as const) {
       const shader = gl.createShader(type);
       if (!shader) throw new Error('Could not allocate shader');
       shaders.push(shader);
-      gl.shaderSource(shader, source); gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? 'Shader compilation failed');
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        throw new Error(gl.getShaderInfoLog(shader) ?? 'Shader compilation failed');
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'Shader link failed');
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+      throw new Error(gl.getProgramInfoLog(program) ?? 'Shader link failed');
     gl.useProgram(program);
-    gl.disable(gl.DITHER); gl.disable(gl.BLEND);
-    const locations = Object.fromEntries(['uVideo','uResolution','uFrameSize','uInk','uTone','uMinimum','uExposureScale','uShadows','uKey','uKeyRange','uLightnessRange'].map(n => [n, gl.getUniformLocation(program, n)]));
+    gl.disable(gl.DITHER);
+    gl.disable(gl.BLEND);
+    const locations = Object.fromEntries(
+      [
+        'uVideo',
+        'uResolution',
+        'uFrameSize',
+        'uInk',
+        'uTone',
+        'uMinimum',
+        'uExposureScale',
+        'uShadows',
+        'uKey',
+        'uKeyRange',
+        'uLightnessRange',
+      ].map((n) => [n, gl.getUniformLocation(program, n)]),
+    );
     gl.uniform1i(locations.uVideo, 0);
     gl.uniform2f(locations.uFrameSize, source.width, source.height);
-    const key = [1,3,5].map(offset => parseInt(source.key.color.slice(offset,offset+2),16)/255);
+    const key = [1, 3, 5].map(
+      (offset) => parseInt(source.key.color.slice(offset, offset + 2), 16) / 255,
+    );
     gl.uniform3fv(locations.uKey, key);
     gl.uniform2f(locations.uKeyRange, source.key.inner, source.key.outer);
     gl.uniform2f(locations.uLightnessRange, source.tone.black, source.tone.white);
-    let videoWidth = 0, videoHeight = 0;
-    let lastFrame = -1, lastWidth = 0, lastHeight = 0;
+    let videoWidth = 0,
+      videoHeight = 0;
+    let lastFrame = -1,
+      lastWidth = 0,
+      lastHeight = 0;
     let lastInk: number[] | undefined, lastSettings: CloudSettings | undefined;
     let lastShadows: boolean | undefined, lastExposure: number | undefined;
     return {
       dispose,
-      invalidate() { valid = false; },
+      invalidate() {
+        valid = false;
+      },
       uploadVideo(video: HTMLVideoElement) {
         if (video.readyState < 2 || video.seeking) return false;
         if (!texture) {
@@ -118,40 +158,74 @@ export function createCloudRenderer(canvas: HTMLCanvasElement, source: CloudVide
         gl.bindTexture(gl.TEXTURE_2D, texture);
         if (videoWidth !== video.videoWidth || videoHeight !== video.videoHeight) {
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-          videoWidth = video.videoWidth; videoHeight = video.videoHeight;
+          videoWidth = video.videoWidth;
+          videoHeight = video.videoHeight;
         } else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, video);
         if (gl.getError() !== gl.NO_ERROR) throw new Error('Could not upload video frame');
         lastFrame = -1;
         return true;
       },
-      draw(frame: number, cssWidth: number, cssHeight: number, ink: number[], settings: CloudSettings, shadows: boolean, exposureScale = 1) {
+      draw(
+        frame: number,
+        cssWidth: number,
+        cssHeight: number,
+        ink: number[],
+        settings: CloudSettings,
+        shadows: boolean,
+        exposureScale = 1,
+      ) {
         let width = Math.max(1, Math.floor(cssWidth / settings.pixelSize));
         let height = Math.max(1, Math.floor(cssHeight / settings.pixelSize));
-        const scale = Math.min(1, Math.sqrt(256000/(width*height)));
-        width = Math.max(1, Math.floor(width*scale)); height = Math.max(1, Math.floor(height*scale));
+        const scale = Math.min(1, Math.sqrt(256000 / (width * height)));
+        width = Math.max(1, Math.floor(width * scale));
+        height = Math.max(1, Math.floor(height * scale));
         const resized = width !== lastWidth || height !== lastHeight;
         const inkChanged = !lastInk || ink.some((value, index) => value !== lastInk![index]);
         const settingsChanged = lastSettings !== settings;
         const exposureChanged = lastExposure !== exposureScale;
         const shadowsChanged = lastShadows !== shadows;
-        if (frame === lastFrame && !resized && !inkChanged && !settingsChanged && !exposureChanged && !shadowsChanged) return;
+        if (
+          frame === lastFrame &&
+          !resized &&
+          !inkChanged &&
+          !settingsChanged &&
+          !exposureChanged &&
+          !shadowsChanged
+        )
+          return;
         if (width !== canvas.width) canvas.width = width;
         if (height !== canvas.height) canvas.height = height;
         gl.bindTexture(gl.TEXTURE_2D, texture);
-        if (resized) { gl.viewport(0,0,width,height); gl.uniform2f(locations.uResolution, width,height); }
+        if (resized) {
+          gl.viewport(0, 0, width, height);
+          gl.uniform2f(locations.uResolution, width, height);
+        }
         if (inkChanged) gl.uniform3fv(locations.uInk, ink);
         if (settingsChanged) {
-          gl.uniform4f(locations.uTone,settings.exposure,settings.contrast,settings.gamma,settings.density);
-          gl.uniform1f(locations.uMinimum,settings.minimum);
+          gl.uniform4f(
+            locations.uTone,
+            settings.exposure,
+            settings.contrast,
+            settings.gamma,
+            settings.density,
+          );
+          gl.uniform1f(locations.uMinimum, settings.minimum);
         }
-        if (exposureChanged) gl.uniform1f(locations.uExposureScale,exposureScale);
-        if (shadowsChanged) gl.uniform1i(locations.uShadows,shadows ? 1 : 0);
-        gl.drawArrays(gl.TRIANGLES,0,3);
-        lastFrame = frame; lastWidth = width; lastHeight = height;
-        lastInk = ink; lastSettings = settings; lastExposure = exposureScale; lastShadows = shadows;
+        if (exposureChanged) gl.uniform1f(locations.uExposureScale, exposureScale);
+        if (shadowsChanged) gl.uniform1i(locations.uShadows, shadows ? 1 : 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        lastFrame = frame;
+        lastWidth = width;
+        lastHeight = height;
+        lastInk = ink;
+        lastSettings = settings;
+        lastExposure = exposureScale;
+        lastShadows = shadows;
         return true;
       },
     };
-  } catch (error) { dispose(); throw error; }
+  } catch (error) {
+    dispose();
+    throw error;
+  }
 }
-

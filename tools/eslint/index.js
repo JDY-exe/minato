@@ -30,6 +30,10 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
   },
   {
+    files: ['scripts/benchmark-cloud-video.mjs', 'scripts/cloud-runtime-benchmark.mjs'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
     files: ['src/**/*.{js,ts,tsx}'],
     languageOptions: { globals: globals.browser },
   },
@@ -41,12 +45,15 @@ export default defineConfig(
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommended],
     rules: {
-      '@typescript-eslint/no-unused-vars': ['error', {
-        argsIgnorePattern: '^_',
-        varsIgnorePattern: '^_',
-        caughtErrorsIgnorePattern: '^_',
-        ignoreRestSiblings: true,
-      }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
+        },
+      ],
     },
   },
   {

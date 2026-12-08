@@ -1,6 +1,7 @@
 ## プロファイル
 
 ユアンと申します。コンピュータ科学を専攻し、パデュー大学卒の新卒者です。JLPT N2 持ちです。色々をやっております：
+
 1. 日本語勉強用のツール
    - [Anki Widget](https://github.com/JDY-exe/AnkiWidget)　Ankiの連続学習日数を表示するAndroidウィジェット
 2. [gal](https://gal.yuan.tokyo/)　いいねしたツイートを編集するオンラインギャラリー（絵の参考用）
@@ -9,17 +10,19 @@
 どうぞよろしくお願い致します。
 
 ## 趣味など
+
 1. 油絵、落書き、デジタルアート
 2. 日本語の勉強、読書
 3. 一人旅
 4. コーディング
 
 ## 職歴
-Engineering Resident (Incoming), *Perplexity AI*\
-2027年4月 - *?*\
+
+Engineering Resident (Incoming), _Perplexity AI_\
+2027年4月 - _?_\
 2027年4月よりサンフランシスコオフィスにて勤務開始予定。
 
-Intern, *Tesla*\
+Intern, _Tesla_\
 2026年1月 - 2026年8月\
 React、TypeScript、Flask、Python、MySQLを用いた電池セルの試験・充放電サイクルに関するフルスタックアプリケーションの開発。新機能の開発により、年間15万ドルのコスト削減を実現。また、データ品質の向上にも貢献。
 

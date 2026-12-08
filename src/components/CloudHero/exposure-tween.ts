@@ -5,7 +5,10 @@ export function tweenCloudExposure(from: number, target: number, update: (value:
   let frame = 0;
   const start = performance.now();
   let next = start;
-  function finish() { cancelAnimationFrame(frame); update(target); }
+  function finish() {
+    cancelAnimationFrame(frame);
+    update(target);
+  }
   function tick(now: number) {
     const progress = Math.min(1, (now - start) / 300);
     if (now + 0.5 >= next || progress === 1) {
@@ -14,10 +17,15 @@ export function tweenCloudExposure(from: number, target: number, update: (value:
     }
     if (progress < 1) frame = requestAnimationFrame(tick);
   }
-  const changed = () => { if (motion.matches || document.hidden) finish(); };
+  const changed = () => {
+    if (motion.matches || document.hidden) finish();
+  };
   if (motion.matches || document.hidden || from === target) update(target);
   else frame = requestAnimationFrame(tick);
   motion.addEventListener('change', changed, { signal: controller.signal });
   document.addEventListener('visibilitychange', changed, { signal: controller.signal });
-  return () => { controller.abort(); cancelAnimationFrame(frame); };
+  return () => {
+    controller.abort();
+    cancelAnimationFrame(frame);
+  };
 }

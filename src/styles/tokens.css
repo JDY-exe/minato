@@ -63,7 +63,7 @@
   --mn-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   color-scheme: dark;
   --mn-primary: var(--mn-slate-200);
   --mn-on-primary: var(--mn-slate-900);

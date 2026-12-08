@@ -9,6 +9,10 @@ import './site.css';
 // Render before the document's first paint so page transitions capture real content.
 flushSync(() => {
   createRoot(document.getElementById('root')!).render(
-    <StrictMode><ThemeProvider><App /></ThemeProvider></StrictMode>,
+    <StrictMode>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </StrictMode>,
   );
 });

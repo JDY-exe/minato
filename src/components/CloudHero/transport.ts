@@ -25,7 +25,9 @@ const blend = (seconds: number, duration: number) => -Math.expm1(-seconds / dura
 /** Pure signed timeline. Gestures set momentum immediately; only friction acts after release. */
 export function createCloudTransport(end: number, fps: number) {
   const config = cloudMotionConfig;
-  let time = 0, speed = 0, idleDirection = 1;
+  let time = 0,
+    speed = 0,
+    idleDirection = 1;
   const tolerance = 0.5 / fps;
 
   function outward(value: number) {
@@ -33,18 +35,26 @@ export function createCloudTransport(end: number, fps: number) {
   }
 
   return {
-    get time() { return time; },
-    get speed() { return speed; },
+    get time() {
+      return time;
+    },
+    get speed() {
+      return speed;
+    },
     input(horizontalVelocity: number, elapsed: number) {
-      const accelerated = Math.sign(horizontalVelocity)
-        * Math.abs(horizontalVelocity) ** config.pointerAccelerationExponent * config.pointerGain;
+      const accelerated =
+        Math.sign(horizontalVelocity) *
+        Math.abs(horizontalVelocity) ** config.pointerAccelerationExponent *
+        config.pointerGain;
       const request = clamp(accelerated, -config.maxSpeed, config.maxSpeed);
       if (outward(request)) return;
       if (Math.abs(request) > config.directionThreshold) idleDirection = Math.sign(request);
       // Apply input here, not as a future target: a released flick must never keep accelerating.
       speed += (request - speed) * blend(Math.max(0, elapsed), config.inputResponseSeconds);
     },
-    pause() { speed = 0; },
+    pause() {
+      speed = 0;
+    },
     advance(elapsed: number) {
       // Substeps keep endpoint braking and direction changes independent of frame cadence.
       let remaining = Math.min(Math.max(elapsed, 0), 0.1);
@@ -55,10 +65,13 @@ export function createCloudTransport(end: number, fps: number) {
         // Integrate exponential friction analytically so time and decay agree at any frame rate.
         const decay = Math.exp(-dt / config.momentumDecaySeconds);
         const nextSpeed = idleSpeed + (speed - idleSpeed) * decay;
-        const displacement = idleSpeed * dt
-          + (speed - idleSpeed) * config.momentumDecaySeconds * (1 - decay);
+        const displacement =
+          idleSpeed * dt + (speed - idleSpeed) * config.momentumDecaySeconds * (1 - decay);
         const distance = nextSpeed < 0 ? time : end - time;
-        const limit = Math.min(config.maxSpeed, Math.sqrt(2 * config.endpointDeceleration * Math.max(0, distance)));
+        const limit = Math.min(
+          config.maxSpeed,
+          Math.sqrt(2 * config.endpointDeceleration * Math.max(0, distance)),
+        );
         speed = clamp(nextSpeed, -limit, limit);
         const step = Math.abs(nextSpeed) > limit ? speed * dt : displacement;
         time = clamp(time + step, 0, end);

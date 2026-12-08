@@ -16,8 +16,13 @@ export function usePaletteDifference({ target, active }: PaletteDifferenceProps)
   useEffect(() => {
     const instance = createPaletteRenderer({ target, canvases, theme: resolvedTheme });
     renderer.current = instance;
-    return () => { instance.dispose(); renderer.current = null; };
+    return () => {
+      instance.dispose();
+      renderer.current = null;
+    };
   }, [resolvedTheme, target]);
-  useEffect(() => { renderer.current?.animate(); }, [active, resolvedTheme]);
+  useEffect(() => {
+    renderer.current?.animate();
+  }, [active, resolvedTheme]);
   return canvases;
 }

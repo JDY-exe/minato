@@ -10,8 +10,13 @@ test('homepage About link opens the Markdown page', async ({ page }) => {
   const article = page.getByRole('article');
   await expect(article.getByRole('heading', { name: 'About me', exact: true })).toBeVisible();
   await expect(article).toContainText("I'm a Purdue computer science new grad.");
-  await expect(article.getByRole('link', { name: 'Anki Widget' })).toHaveAttribute('href', 'https://github.com/JDY-exe/AnkiWidget');
-  await expect(page.getByRole('banner').getByRole('link', { name: 'yuan.tokyo home' })).toHaveAttribute('href', '/');
+  await expect(article.getByRole('link', { name: 'Anki Widget' })).toHaveAttribute(
+    'href',
+    'https://github.com/JDY-exe/AnkiWidget',
+  );
+  await expect(
+    page.getByRole('banner').getByRole('link', { name: 'yuan.tokyo home' }),
+  ).toHaveAttribute('href', '/');
   await expect(page.getByRole('banner').locator('svg')).toHaveCount(1);
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await page.reload();

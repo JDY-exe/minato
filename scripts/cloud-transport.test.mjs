@@ -18,7 +18,10 @@ test('starts gently, caps speed, and settles into idle in the last direction', (
   assert.ok(transport.speed > 0 && transport.speed < 0.1);
   advance(transport, 5);
   move(transport, 100, 2);
-  assert.ok(transport.speed > cloudMotionConfig.maxSpeed * 0.85 && transport.speed <= cloudMotionConfig.maxSpeed);
+  assert.ok(
+    transport.speed > cloudMotionConfig.maxSpeed * 0.85 &&
+      transport.speed <= cloudMotionConfig.maxSpeed,
+  );
   advance(transport, 6);
   assert.ok(Math.abs(transport.speed - 1) < 0.02);
   const before = transport.speed;
@@ -32,7 +35,7 @@ test('starts gently, caps speed, and settles into idle in the last direction', (
 });
 
 test('movement and decay are stable across input/frame rates', () => {
-  const results = [30, 60, 120].map(hz => {
+  const results = [30, 60, 120].map((hz) => {
     const transport = createCloudTransport(1000, 30);
     advance(transport, 5, hz);
     move(transport, 0.6, 1, hz);
@@ -47,13 +50,21 @@ test('movement and decay are stable across input/frame rates', () => {
 
 test('both endpoints brake, remain bounded, and turn around without wrapping', () => {
   const transport = createCloudTransport(3, 30);
-  let previous = 0, upper = false, lower = false;
+  let previous = 0,
+    upper = false,
+    lower = false;
   for (let i = 0; i < 1800; i++) {
     transport.advance(1 / 120);
     assert.ok(transport.time >= 0 && transport.time <= 3);
     assert.ok(Math.abs(transport.time - previous) < 0.04);
-    if (transport.time > 2.98) { upper = true; assert.ok(Math.abs(transport.speed) < 0.6); }
-    if (upper && transport.time < 0.02) { lower = true; assert.ok(Math.abs(transport.speed) < 0.6); }
+    if (transport.time > 2.98) {
+      upper = true;
+      assert.ok(Math.abs(transport.speed) < 0.6);
+    }
+    if (upper && transport.time < 0.02) {
+      lower = true;
+      assert.ok(Math.abs(transport.speed) < 0.6);
+    }
     previous = transport.time;
   }
   assert.ok(upper && lower);
@@ -81,13 +92,13 @@ test('pause clears momentum and resumes gently without losing the held time', ()
   assert.ok(transport.speed > 0 && transport.speed < 0.1);
 });
 
-
 test('a fast flick travels farther than a slow sweep over the same pointer distance', () => {
   const slow = createCloudTransport(1000, 30);
   const fast = createCloudTransport(1000, 30);
   move(slow, 0.15, 1, 120);
   move(fast, 1.5, 0.1, 120);
-  const slowPeak = slow.speed, fastPeak = fast.speed;
+  const slowPeak = slow.speed,
+    fastPeak = fast.speed;
   advance(slow, 1, 120);
   advance(fast, 1.9, 120);
   assert.ok(fastPeak > slowPeak * 5);

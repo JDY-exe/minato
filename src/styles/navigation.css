@@ -1,7 +1,11 @@
 /* Keep native links and browser history; fade between same-origin documents. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-group(root) { animation: none; }
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation: none;
+  }
   ::view-transition-old(root) {
     animation: page-fade-out var(--mn-duration) ease-out both;
     mix-blend-mode: normal;
@@ -11,5 +15,13 @@
     mix-blend-mode: normal;
   }
 }
-@keyframes page-fade-out { to { opacity: 0; } }
-@keyframes page-fade-in { from { opacity: 0; } }
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}

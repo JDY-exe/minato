@@ -6,7 +6,7 @@ Import a Markdown file as text with Vite and pass it to the component:
 import { Blog } from './components/Blog';
 import markdown from './posts/tokyo.md?raw';
 
-<Blog markdown={markdown} basePath="/posts/tokyo/" lang="en" />
+<Blog markdown={markdown} basePath="/posts/tokyo/" lang="en" />;
 ```
 
 For `[Field notes](./files/notes.txt)` and `![Tokyo](./images/tokyo.jpg)` in that file,

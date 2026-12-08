@@ -31,9 +31,9 @@ The benchmark serves the production build on localhost, throttles **media only**
 
 Earlier measurements with the 24-second, 1.39 MiB export, three cold runs per engine:
 
-| Clip | Chromium median media-to-ready | WebKit median media-to-ready | Bytes sent before readiness |
-|---|---:|---:|---:|
-| 24 seconds | 154 ms | 306 ms | 32–96 KiB |
-| 240 seconds, repeated footage | 227 ms | 354 ms | 64–96 KiB |
+| Clip                          | Chromium median media-to-ready | WebKit median media-to-ready | Bytes sent before readiness |
+| ----------------------------- | -----------------------------: | ---------------------------: | --------------------------: |
+| 24 seconds                    |                         154 ms |                       306 ms |                   32–96 KiB |
+| 240 seconds, repeated footage |                         227 ms |                       354 ms |                   64–96 KiB |
 
 Both allocated one source texture: about 0.98 MiB for 640×400 RGBA, excluding decoder buffers, render targets and overlays. Full playback still transfers the video; startup does not wait for the entire transfer. The physical iPhone, low-power mode and real longer export remain release checks. Small decoder/scaling differences from the former image sequence are expected.

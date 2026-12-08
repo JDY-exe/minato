@@ -1,24 +1,103 @@
-.blog { width: 100%; max-width: 70ch; min-width: 0; color: var(--mn-on-surface); overflow-wrap: anywhere; }
-.blog :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, .blog__table) { margin: 0; }
-.blog > * + * { margin-block-start: var(--mn-space-6); }
-.blog > :where(h1, h2, h3, h4, h5, h6):not(:first-child) { margin-block-start: var(--mn-space-12); }
-.blog :where(h1, h2, h3, h4, h5, h6) + * { margin-block-start: var(--mn-space-4); }
-.blog :where(ul, ol) { padding-inline-start: var(--mn-space-6); }
-.blog li + li, .blog li > * + *, .blog blockquote > * + * { margin-block-start: var(--mn-space-2); }
-.blog a { color: var(--mn-primary); text-decoration: underline; text-underline-offset: 0.2em; }
-.blog a:hover { text-decoration-thickness: 2px; }
-.blog blockquote { padding-inline-start: var(--mn-space-6); border-inline-start: 1px solid var(--mn-outline); color: var(--mn-on-surface-variant); }
-.blog :where(code, pre) { font-family: var(--mn-font-mono); font-size: var(--mn-text-small); }
-.blog :not(pre) > code { padding: var(--mn-space-1) var(--mn-space-2); border-radius: var(--mn-radius-small); background: var(--mn-surface-container); }
-.blog pre { max-width: 100%; overflow-x: auto; padding: var(--mn-space-4); border-radius: var(--mn-radius-small); background: var(--mn-surface-low); line-height: 1.65; }
-.blog pre code { overflow-wrap: normal; white-space: pre; }
-.blog img { display: block; max-width: 100%; height: auto; margin-block: var(--mn-space-4); }
-.blog hr { border: 0; border-block-start: 1px solid var(--mn-outline-variant); }
-.blog__table { max-width: 100%; overflow-x: auto; }
-.blog table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.blog :where(th, td) { padding: var(--mn-space-3) var(--mn-space-4); border-block-end: 1px solid var(--mn-outline-variant); text-align: start; }
-.blog th { font-weight: var(--mn-weight-bold); background: var(--mn-surface-low); }
-.blog .contains-task-list { list-style: none; padding-inline-start: 0; }
-.blog .task-list-item > input { margin-inline: 0 var(--mn-space-2); accent-color: var(--mn-primary); }
-.blog .footnotes { font-size: var(--mn-text-small); }
-.blog .footnotes p { font-size: inherit; }
+.blog {
+  width: 100%;
+  max-width: 70ch;
+  min-width: 0;
+  color: var(--mn-on-surface);
+  overflow-wrap: anywhere;
+}
+.blog :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, .blog__table) {
+  margin: 0;
+}
+.blog > * + * {
+  margin-block-start: var(--mn-space-6);
+}
+.blog > :where(h1, h2, h3, h4, h5, h6):not(:first-child) {
+  margin-block-start: var(--mn-space-12);
+}
+.blog :where(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--mn-space-4);
+}
+.blog :where(ul, ol) {
+  padding-inline-start: var(--mn-space-6);
+}
+.blog li + li,
+.blog li > * + *,
+.blog blockquote > * + * {
+  margin-block-start: var(--mn-space-2);
+}
+.blog a {
+  color: var(--mn-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.blog a:hover {
+  text-decoration-thickness: 2px;
+}
+.blog blockquote {
+  padding-inline-start: var(--mn-space-6);
+  border-inline-start: 1px solid var(--mn-outline);
+  color: var(--mn-on-surface-variant);
+}
+.blog :where(code, pre) {
+  font-family: var(--mn-font-mono);
+  font-size: var(--mn-text-small);
+}
+.blog :not(pre) > code {
+  padding: var(--mn-space-1) var(--mn-space-2);
+  border-radius: var(--mn-radius-small);
+  background: var(--mn-surface-container);
+}
+.blog pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--mn-space-4);
+  border-radius: var(--mn-radius-small);
+  background: var(--mn-surface-low);
+  line-height: 1.65;
+}
+.blog pre code {
+  overflow-wrap: normal;
+  white-space: pre;
+}
+.blog img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: var(--mn-space-4);
+}
+.blog hr {
+  border: 0;
+  border-block-start: 1px solid var(--mn-outline-variant);
+}
+.blog__table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.blog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.blog :where(th, td) {
+  padding: var(--mn-space-3) var(--mn-space-4);
+  border-block-end: 1px solid var(--mn-outline-variant);
+  text-align: start;
+}
+.blog th {
+  font-weight: var(--mn-weight-bold);
+  background: var(--mn-surface-low);
+}
+.blog .contains-task-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.blog .task-list-item > input {
+  margin-inline: 0 var(--mn-space-2);
+  accent-color: var(--mn-primary);
+}
+.blog .footnotes {
+  font-size: var(--mn-text-small);
+}
+.blog .footnotes p {
+  font-size: inherit;
+}

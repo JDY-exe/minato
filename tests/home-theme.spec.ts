@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage theme label switches modes, updates its prompt and persists the preference', async ({ page }) => {
+test('homepage theme label switches modes, updates its prompt and persists the preference', async ({
+  page,
+}) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
   const darkMode = page.getByRole('button', { name: 'Dark mode', exact: true });
@@ -22,12 +24,11 @@ test('homepage theme label switches modes, updates its prompt and persists the p
   await page.keyboard.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => localStorage.getItem('minato-theme'))).toBe('light');
-
 });
 
 test('theme prompt uses natural typing and resets when the label closes', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
-  await page.route('**/clouds/video.json', route => route.abort());
+  await page.route('**/clouds/video.json', (route) => route.abort());
   await page.goto('/');
   const mode = page.getByRole('button', { name: 'Dark mode', exact: true });
   const prompt = page.locator('.home-japanese-label[data-section="Theme"]');

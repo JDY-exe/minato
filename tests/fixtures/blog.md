@@ -1,6 +1,6 @@
 # Notes from Tokyo
 
-A quiet place for **ideas**, *observations*, and [field notes](./notes.txt?source=blog#details).
+A quiet place for **ideas**, _observations_, and [field notes](./notes.txt?source=blog#details).
 
 ## A readable rhythm
 
@@ -24,11 +24,12 @@ Body text follows the established typography. 日本語の文章も読みやす�
 ###### Appendix
 
 ```ts
-const observation = 'A long code example should scroll within its own block rather than widening the whole page.';
+const observation =
+  'A long code example should scroll within its own block rather than widening the whole page.';
 ```
 
-| Place | Observation |
-| :--- | ---: |
+| Place |      Observation |
+| :---- | ---------------: |
 | Tokyo | A slower morning |
 
 - [x] Take notes
